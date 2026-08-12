@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillMatch Sourcing Engine — Interactive Blueprint & Feasibility Matrix</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* Premium Light Theme Color Palette */
+      --bg-base: #F8FAFC;
+      --bg-dots: #CBD5E1;
+      --surface: #FFFFFF;
+      --surface-subtle: #F1F5F9;
+      --surface-hover: #F8FAFC;
+      
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --text-subtle: #64748B;
+      --border-color: #E2E8F0;
+      --border-strong: #CBD5E1;
+      
+      --primary: #4F46E5;
+      --primary-hover: #4338CA;
+      --primary-light: #EEF2FF;
+      --primary-border: #C7D2FE;
+      --primary-ink: #3730A3;
+      
+      --ok: #059669;
+      --ok-bg: #ECFDF5;
+      --ok-border: #A7F3D0;
+      --ok-ink: #065F46;
+      
+      --warn: #D97706;
+      --warn-bg: #FFFBEB;
+      --warn-border: #FDE68A;
+      --warn-ink: #92400E;
+      
+      --danger: #DC2626;
+      --danger-bg: #FEF2F2;
+      --danger-border: #FECACA;
+      --danger-ink: #991B1B;
+      
+      --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --shadow-xl: 0 20px 30px -10px rgba(15, 23, 42, 0.12);
+      
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      background-image: radial-gradient(var(--bg-dots) 1.2px, transparent 1.2px);
+      background-size: 24px 24px;
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Container Spacing - Generous & Responsive */
+    .app-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 40px 24px 100px;
+    }
+
+    @media (min-width: 768px) {
+      .app-container {
+        padding: 56px 40px 120px;
+      }
+    }
+
+    /* Sticky Navigation Header */
+    .top-nav {
+      position: sticky;
+      top: 16px;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-color);
+      border-radius: 99px;
+      padding: 8px 20px;
+      margin-bottom: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-md);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .nav-badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-link a {
+      color: var(--text-subtle);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 99px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-link a:hover {
+      color: var(--primary);
+      background: var(--surface-subtle);
+    }
+
+    @media (max-width: 840px) {
+      .nav-links { display: none; }
+    }
+
+    /* Header Hero Section */
+    .hero-section {
+      background: var(--surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 40px 32px;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.08) 0%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 6px 14px;
+      border-radius: 99px;
+      border: 1px solid var(--primary-border);
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, var(--primary) 0%, #312E81 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-lede {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      max-width: 840px;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 99px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-subtle);
+    }
+
+    .chip.primary {
+      background: var(--primary-light);
+      color: var(--primary-ink);
+      border-color: var(--primary-border);
+    }
+
+    /* Reality Banner Header */
+    .reality-banner {
+      background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+      border: 1px solid var(--warn-border);
+      border-left: 6px solid var(--warn);
+      border-radius: var(--radius-md);
+      padding: 22px 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .reality-banner-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--warn-ink);
+      margin-bottom: 6px;
+    }
+
+    .reality-banner p {
+      font-size: 0.95rem;
+      color: var(--warn-ink);
+      line-height: 1.6;
+    }
+
+    .reality-banner strong {
+      font-weight: 750;
+      color: #78350F;
+    }
+
+    /* Common Section Styles */
+    .section-block {
+      margin-bottom: 64px;
+      scroll-margin-top: 100px;
+    }
+
+    .section-header {
+      margin-bottom: 28px;
+    }
+
+    .layer-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 780px;
+    }
+
+    /* Layer 1 - Business Workflow Timeline */
+    .timeline-wrapper {
+      background: var(--surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 16px;
+      position: relative;
+    }
+
+    .timeline-step {
+      background: var(--surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px 16px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .timeline-step:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-border);
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .step-number {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+    }
+
+    .step-icon {
+      color: var(--text-subtle);
+      font-size: 1.1rem;
+    }
+
+    .timeline-step h3 {
+      font-size: 0.98rem;
+      font-weight: 750;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+
+    .timeline-step p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Layer 2 - Architectural Pipeline (Bands A-F) */
+    .pipeline-container {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .band-card {
+      background: var(--surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 24px;
+      align-items: center;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .band-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .band-label-box {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .band-kbd {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      color: var(--primary-ink);
+      border: 1px solid var(--primary-border);
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .band-title-area h4 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .band-title-area p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .card-matrix {
+      display: grid;
+      gap: 16px;
+    }
+
+    .card-matrix.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .card-matrix.cols-1 {
+      grid-template-columns: 1fr;
+    }
+
+    .feature-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .feature-card h5 {
+      font-size: 0.95rem;
+      font-weight: 750;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .feature-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .code-tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--primary-ink);
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-top: 10px;
+    }
+
+    .code-tag.muted {
+      color: var(--text-muted);
+      background: #E2E8F0;
+      border-color: #CBD5E1;
+    }
+
+    .connector-flow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 0;
+    }
+
+    .connector-flow svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .band-card {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .card-matrix.cols-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Feasibility Matrix (Green / Yellow / Red) */
+    .feasibility-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 960px) {
+      .feasibility-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .feas-column {
+      background: var(--surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .feas-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .feas-column.ok .feas-header {
+      background: var(--ok-bg);
+      border-top: 5px solid var(--ok);
+    }
+
+    .feas-column.warn .feas-header {
+      background: var(--warn-bg);
+      border-top: 5px solid var(--warn);
+    }
+
+    .feas-column.no .feas-header {
+      background: var(--danger-bg);
+      border-top: 5px solid var(--danger);
+    }
+
+    .feas-header-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .feas-column.ok .feas-header-title { color: var(--ok-ink); }
+    .feas-column.warn .feas-header-title { color: var(--warn-ink); }
+    .feas-column.no .feas-header-title { color: var(--danger-ink); }
+
+    .feas-header-sub {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .feas-list {
+      list-style: none;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .feas-list li {
+      position: relative;
+      padding-left: 26px;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    .feas-list li strong {
+      font-weight: 750;
+      display: block;
+      margin-bottom: 2px;
+      color: var(--text-main);
+    }
+
+    .feas-list li span {
+      color: var(--text-muted);
+    }
+
+    .feas-list li::before {
+      position: absolute;
+      left: 0;
+      top: 2px;
+      font-weight: 900;
+      font-size: 1rem;
+    }
+
+    .feas-column.ok .feas-list li::before { content: "✓"; color: var(--ok); }
+    .feas-column.warn .feas-list li::before { content: "⚠️"; font-size: 0.85rem; }
+    .feas-column.no .feas-list li::before { content: "✕"; color: var(--danger); }
+
+    .legal-disclaimer {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      font-size: 0.8rem;
+      color: var(--text-subtle);
+      margin-top: 20px;
+      line-height: 1.5;
+    }
+
+    /* Badges & Tags */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 750;
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-top: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .status-badge.ok { background: var(--ok-bg); color: var(--ok-ink); border: 1px solid var(--ok-border); }
+    .status-badge.warn { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-border); }
+    .status-badge.no { background: var(--danger-bg); color: var(--danger-ink); border: 1px solid var(--danger-border); }
+
+    /* Interactive Simulator Section */
+    .simulator-card {
+      background: var(--surface);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .sim-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 180px auto;
+      gap: 16px;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+
+    @media (max-width: 800px) {
+      .sim-form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 11px 24px;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .sim-results {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .results-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .results-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .candidate-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .candidate-row {
+      background: var(--surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .candidate-meta h6 {
+      font-size: 0.92rem;
+      font-weight: 750;
+      color: var(--text-main);
+    }
+
+    .candidate-meta p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .score-badge {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 4px 12px;
+      border-radius: 99px;
+      border: 1px solid var(--ok-border);
+    }
+
+    /* MVP Path Box */
+    .mvp-box {
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+    }
+
+    .mvp-box h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary-ink);
+      margin-bottom: 8px;
+    }
+
+    .mvp-box p {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-bottom: 20px;
+    }
+
+    .path-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .path-node {
+      background: var(--surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .path-arrow {
+      color: var(--primary);
+      font-weight: 900;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding-top: 32px;
+      margin-top: 64px;
+      color: var(--text-subtle);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- Top Floating Navbar -->
+    <nav class="top-nav">
+      <a href="#" class="nav-brand">
+        <span>⚡ SkillMatch Engine</span>
+        <span class="nav-badge">v2.0 Architecture</span>
+      </a>
+      <ul class="nav-links">
+        <li class="nav-link"><a href="#layer1">Business Flow</a></li>
+        <li class="nav-link"><a href="#layer2">Tech Blueprint</a></li>
+        <li class="nav-link"><a href="#feasibility">Feasibility Matrix</a></li>
+        <li class="nav-link"><a href="#mvp">Recommended MVP</a></li>
+      </ul>
+    </nav>
+
+    <!-- Hero Header -->
+    <header class="hero-section">
+      <div class="hero-eyebrow">Recruitment Automation · Workflow + Feasibility</div>
+      <h1 class="hero-title">SkillMatch <span>Sourcing Engine</span></h1>
+      <p class="hero-lede">
+        A recruiter types required skills and receives a ranked, scored list of candidates who are <strong>actively looking for a job</strong> — seamlessly aggregated across Naukri Resdex, GitHub API, internal pools, and verified sources.
+      </p>
+
+      <div class="chip-group">
+        <span class="chip primary">Business + Technical Blueprint</span>
+        <span class="chip primary">Legal Feasibility Analysis</span>
+        <span class="chip">Python (FastAPI + Asyncio)</span>
+        <span class="chip">LLM Skill Vector Matching</span>
+        <span class="chip">MongoDB / Google Sheets</span>
+      </div>
+
+    </header>
+
+    <!-- LAYER 1: BUSINESS FLOW -->
+    <section id="layer1" class="section-block">
+      <div class="section-header">
+        <span class="layer-tag">Layer 1 — Business Flow</span>
+        <h2 class="section-title">What Happens End to End</h2>
+        <p class="section-desc">The non-technical view: one recruiter request in → clean, ranked candidate list out.</p>
+      </div>
+
+      <div class="timeline-wrapper">
+        <div class="timeline-grid">
+          
+          <div class="timeline-step">
+            <div class="step-header">
+              <span class="step-number">1</span>
+              <span class="step-icon">📝</span>
+            </div>
+            <h3>Recruiter Input</h3>
+            <p>Enters required skills, experience range, target locations, and candidate count limit.</p>
+          </div>
+
+          <div class="timeline-step">
+            <div class="step-header">
+              <span class="step-number">2</span>
+              <span class="step-icon">🔍</span>
+            </div>
+            <h3>Multi-Source Query</h3>
+            <p>Engine queries Naukri Resdex, GitHub public API, opt-in talent pool (and approved web signals).</p>
+          </div>
+
+          <div class="timeline-step">
+            <div class="step-header">
+              <span class="step-number">3</span>
+              <span class="step-icon">⚡</span>
+            </div>
+            <h3>Active Filter</h3>
+            <p>Strips stale records. Retains candidates active in the last 7-30 days or explicitly marked open.</p>
+          </div>
+
+          <div class="timeline-step">
+            <div class="step-header">
+              <span class="step-number">4</span>
+              <span class="step-icon">🧠</span>
+            </div>
+            <h3>AI Vector Match</h3>
+            <p>LLM extracts candidate skill vectors, normalizes synonyms, and calculates 0–100 match score.</p>
+          </div>
+
+          <div class="timeline-step">
+            <div class="step-header">
+              <span class="step-number">5</span>
+              <span class="step-icon">🏆</span>
+            </div>
+            <h3>Ranked Shortlist</h3>
+            <p>Generates prioritized table with name, match %, verified skills, job change reason (notice period/relocation), and direct contact links.</p>
+          </div>
+
+          <div class="timeline-step">
+            <div class="step-header">
+              <span class="step-number">6</span>
+              <span class="step-icon">📩</span>
+            </div>
+            <h3>Export & Outreach</h3>
+            <p>Recruiter reviews candidate profiles, exports CSV/ATS data, or triggers direct outreach.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYER 2: TECHNICAL BLUEPRINT -->
+    <section id="layer2" class="section-block">
+      <div class="section-header">
+        <span class="layer-tag">Layer 2 — Technical Blueprint</span>
+        <h2 class="section-title">How It's Built</h2>
+        <p class="section-desc">Data flows from top to bottom. Sourcing connectors carry explicit compliance & technical tags.</p>
+      </div>
+
+      <div class="pipeline-container">
+
+        <!-- BAND A -->
+        <div class="band-card">
+          <div class="band-label-box">
+            <span class="band-kbd">A</span>
+            <div class="band-title-area">
+              <h4>Input Layer</h4>
+              <p>Requirement Capture</p>
+            </div>
+          </div>
+          <div class="card-matrix cols-1">
+            <div class="feature-card">
+              <h5>Recruiter Portal / Form</h5>
+              <p>Recruiter submits target role specs, required skill tags, minimum experience, location, and cap count.</p>
+              <span class="code-tag">payload: { skills: [], exp_min, exp_max, location, count }</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="connector-flow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+          <span>Requirement JSON Payload</span>
+        </div>
+
+        <!-- BAND B -->
+        <div class="band-card">
+          <div class="band-label-box">
+            <span class="band-kbd">B</span>
+            <div class="band-title-area">
+              <h4>Orchestration</h4>
+              <p>Execution Engine</p>
+            </div>
+          </div>
+          <div class="card-matrix cols-1">
+            <div class="feature-card">
+              <h5>Custom Python (FastAPI + Celery) Backend</h5>
+              <p>FastAPI async endpoint receives requirement payload, dispatches parallel Celery/Asyncio tasks across sourcing APIs, manages retries, and merges candidate streams.</p>
+              <span class="code-tag muted">POST /api/v1/source → asyncio.gather() / Celery Tasks → Parallel Fan-out → Data Aggregator</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="connector-flow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+          <span>Parallel Sourcing Fan-Out</span>
+        </div>
+
+        <!-- BAND C -->
+        <div class="band-card">
+          <div class="band-label-box">
+            <span class="band-kbd">C</span>
+            <div class="band-title-area">
+              <h4>Sourcing Connectors</h4>
+              <p>Candidate Extraction</p>
+            </div>
+          </div>
+          <div class="card-matrix cols-3">
+            <div class="feature-card">
+              <h5>Naukri Resdex Seat</h5>
+              <p>Paid recruiter DB with native "Active in last 7 days" filter. The premier compliant Indian candidate source.</p>
+              <span class="status-badge ok">Legal · Paid Seat</span>
+            </div>
+            <div class="feature-card">
+              <h5>GitHub & Opt-In Pool</h5>
+              <p>Public GitHub API (code commits + tech stacks) + candidates who registered on your internal job platform.</p>
+              <span class="status-badge ok">Legal · Free / Owned</span>
+            </div>
+            <div class="feature-card">
+              <h5>LinkedIn (Apify Actors)</h5>
+              <p>Fetches public web profile snippets + green banner indicators. Functional but subject to platform ToS.</p>
+              <span class="status-badge warn">Grey-Area · Risk</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="connector-flow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+          <span>Raw Candidate Data Streams</span>
+        </div>
+
+        <!-- BAND D -->
+        <div class="band-card">
+          <div class="band-label-box">
+            <span class="band-kbd">D</span>
+            <div class="band-title-area">
+              <h4>Processing & AI</h4>
+              <p>Matching Engine</p>
+            </div>
+          </div>
+          <div class="card-matrix cols-3">
+            <div class="feature-card">
+              <h5>1 · Active Signal Filter</h5>
+              <p>Strictly filters candidates with verified recent activity (updated resume, active applies, repo commits).</p>
+            </div>
+            <div class="feature-card">
+              <h5>2 · Deduplication</h5>
+              <p>Normalizes fields (phone/email/LinkedIn) and merges duplicate records found across multi-sourcing.</p>
+            </div>
+            <div class="feature-card">
+              <h5>3 · LLM Match Scoring</h5>
+              <p>Maps profile skills against requirements using vector embeddings (Ollama / OpenAI). Assigns 0-100 fit score.</p>
+              <span class="code-tag">Vector Cosine Similarity</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="connector-flow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+          <span>Scored & Ranked Candidate Records</span>
+        </div>
+
+        <!-- BAND E & F -->
+        <div class="band-card">
+          <div class="band-label-box">
+            <span class="band-kbd">E/F</span>
+            <div class="band-title-area">
+              <h4>Storage & Delivery</h4>
+              <p>Persistence & Recruiter View</p>
+            </div>
+          </div>
+          <div class="card-matrix cols-3">
+            <div class="feature-card">
+              <h5>MongoDB / Google Sheets</h5>
+              <p>Audit log of search requests, candidate match scores, and recruiter notes.</p>
+            </div>
+            <div class="feature-card">
+              <h5>Recruiter Dashboard</h5>
+              <p>Interactive table displaying candidate rankings, fit score breakdowns, job change reasons (notice period / relocation), and verified contact links.</p>
+            </div>
+            <div class="feature-card">
+              <h5>Contact Enrichment</h5>
+              <p>Enrich verified emails via Apollo / Hunter / Dropcontact API integration.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FEASIBILITY MATRIX -->
+    <section id="feasibility" class="section-block">
+      <div class="section-header">
+        <span class="layer-tag">Legal & Technical Realism</span>
+        <h2 class="section-title">What Can Be Built — And What Can't</h2>
+        <p class="section-desc">An honest feasibility breakdown before pitching clients or building product scope.</p>
+      </div>
+
+      <div class="feasibility-grid">
+
+        <!-- CAN BE DONE -->
+        <div class="feas-column ok">
+          <div class="feas-header">
+            <div class="feas-header-title">
+              <span>✅</span>
+              <span>Can Be Done</span>
+            </div>
+            <div class="feas-header-sub">100% Legal, Compliant & Safe to Build</div>
+          </div>
+          <ul class="feas-list">
+            <li>
+              <strong>Naukri Resdex Integration</strong>
+              <span>Leverage paid Recruiter seats with native "Active in last 7 days" filters. Build your form + AI scoring layer on top.</span>
+            </li>
+            <li>
+              <strong>First-Party Opt-In Talent Pool</strong>
+              <span>Candidates register and toggle "Actively Looking". Fully consented, DPDP Act 2023 compliant.</span>
+            </li>
+            <li>
+              <strong>GitHub Public Developer API</strong>
+              <span>Extract active commits, languages, and repo stats legally for engineering talent.</span>
+            </li>
+            <li>
+              <strong>Pay-on-Success Platforms</strong>
+              <span>Connect APIs from Instahyre (~3.5%) or Cutshort (~8.3%) as verified candidate sources.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- WORKS BUT RISKY -->
+        <div class="feas-column warn">
+          <div class="feas-header">
+            <div class="feas-header-title">
+              <span>⚠️</span>
+              <span>Works, But Risky</span>
+            </div>
+            <div class="feas-header-sub">Technical Viable, but Platform ToS Risk</div>
+          </div>
+          <ul class="feas-list">
+            <li>
+              <strong>Browser Automation (PhantomBuster/Evaboot)</strong>
+              <span>Automates scraping using user cookie tokens. High risk of LinkedIn account bans (~50-80 profile daily limits).</span>
+            </li>
+            <li>
+              <strong>Cookieless Scraping (Apify Actors)</strong>
+              <span>Pulls public web data off-platform. Safer for accounts, but still breaches platform Terms of Service.</span>
+            </li>
+            <li>
+              <strong>Public #OpenToWork Scraping</strong>
+              <span>Only retrieves the self-selected public green banner subset. Mass harvesting breaches ToS.</span>
+            </li>
+            <li>
+              <strong>Legal Nuance (hiQ Case vs Contract)</strong>
+              <span>Public web data scraping is not a CFAA crime, but platforms enforce breach of contract civil lawsuits.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- CANNOT BE DONE -->
+        <div class="feas-column no">
+          <div class="feas-header">
+            <div class="feas-header-title">
+              <span>🚫</span>
+              <span>Cannot Be Done</span>
+            </div>
+            <div class="feas-header-sub">Do Not Promise This To Clients</div>
+          </div>
+          <ul class="feas-list">
+            <li>
+              <strong>"One-Click LinkedIn Open-To-Work Search"</strong>
+              <span>No public API exists for candidate search without enterprise Recruiter contracts ($10k+/yr).</span>
+            </li>
+            <li>
+              <strong>Recruiter-Only Private Signal Pool</strong>
+              <span>The high-intent candidate pool (visible only to recruiters) is architecturally inaccessible via simple scrapers.</span>
+            </li>
+            <li>
+              <strong>Official Naukri Candidate Search API</strong>
+              <span>Naukri does not offer a raw public API for database search; queries operate via Resdex seats.</span>
+            </li>
+            <li>
+              <strong>Durable SaaS Built purely on Scraping</strong>
+              <span>Platform layout updates and anti-bot IP blocks render pure scraping unreliable for core product SaaS.</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="legal-disclaimer">
+        ⚖️ <strong>Compliance Notice (2026):</strong> Platform policies (LinkedIn User Agreement §8.2), legal precedents (hiQ vs LinkedIn), and India's DPDP Act 2023 require clear candidate consent for storing PII (penalties up to ₹250 cr). Always verify legal terms before commercial deployment.
+      </div>
+    </section>
+
+    <!-- RECOMMENDED MVP -->
+    <section id="mvp" class="section-block">
+      <div class="section-header">
+        <span class="layer-tag">Recommended Path</span>
+        <h2 class="section-title">What to Build First (Safe MVP)</h2>
+        <p class="section-desc">Stay 100% in the green column to deliver immediate value without legal friction.</p>
+      </div>
+
+      <div class="mvp-box">
+        <h3>The Compliant MVP Architecture</h3>
+        <p>Use Naukri Resdex (paid seat) + GitHub API + First-Party Talent Pool as data sources. Process via custom Python (FastAPI / Celery) backend orchestrator and score using an LLM. Label LinkedIn features as "Enterprise Recruiter Integration" to set accurate client expectations.</p>
+        
+        <div class="path-flow">
+          <div class="path-node">Recruiter Form</div>
+          <span class="path-arrow">→</span>
+          <div class="path-node">Python FastAPI Service</div>
+          <span class="path-arrow">→</span>
+          <div class="path-node">Resdex / GitHub / Pool</div>
+          <span class="path-arrow">→</span>
+          <div class="path-node">Active Filter</div>
+          <span class="path-arrow">→</span>
+          <div class="path-node">LLM Skill Vector Match</div>
+          <span class="path-arrow">→</span>
+          <div class="path-node">Ranked Candidate Dashboard</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>
